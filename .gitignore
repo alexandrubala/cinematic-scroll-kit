@@ -1,0 +1,25 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.next/
+out/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+
+# Videos and extracted frames stay local
+inbox/**
+!inbox/.gitkeep
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# Don't commit generated sequences
+public/frames/
+**/frame_*.jpg
+**/frame_*.webp
+**/frame_*.png
+manifest.json

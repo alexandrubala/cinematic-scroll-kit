@@ -1,0 +1,8 @@
+# Drop source videos here. They are gitignored.
+# Example:
+#   inbox/hero.mp4
+#   inbox/kitchen.mp4
+#
+# Then:
+#   ./scripts/extract-frames.sh inbox/hero.mp4 ./public/frames/hero
+#   ./scripts/extract-frames.sh inbox/kitchen.mp4 ./public/frames/kitchen
