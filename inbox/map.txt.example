@@ -1,0 +1,6 @@
+# Optional. Maps a video filename in inbox/ to a public/frames/<dir> folder.
+# Usage: copy to inbox/map.txt
+#
+# hero.mp4        hero
+# kitchen.mp4     kitchen
+# dining.mp4      dining

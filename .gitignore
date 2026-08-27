@@ -12,6 +12,7 @@ dist/
 # Videos and extracted frames stay local
 inbox/**
 !inbox/.gitkeep
+!inbox/map.txt.example
 *.mp4
 *.mov
 *.webm
