@@ -1,71 +1,64 @@
 # Cinematic Scroll Kit
 
-Pachet de producție pentru site-uri **cinematic-on-scroll**: încarci 2–3 video-uri, completezi un config, agentul (Cursor / Claude Code) generează un landing premium. Verticala principală: restaurante, wine bar-uri, hoteluri.
+Production kit for **scroll-cinematic** landing pages: drop in 2–3 videos, fill a config, and let Cursor / Claude Code generate a premium site. Primary vertical: restaurants, wine bars, hotels.
 
-Nu e un site Iron Man. E motorul + skill-ul, fără brand de demo.
+This is the engine and the skill — not a branded demo site.
 
-## Ce e în repo
+## What’s in the repo
 
 ```
 cinematic-scroll-kit/
-├── skill/cinematic-scroll/   ← skill-ul (instalează-l o dată)
-├── scripts/                  ← ffmpeg: video → cadre JPG
-├── template/                 ← engine React + site.config exemplu
-├── inbox/                    ← pui MP4-urile aici (gitignored)
+├── skill/cinematic-scroll/   ← agent skill (install once)
+├── scripts/                  ← ffmpeg: video → JPG frames
+├── template/                 ← React engine + example site.config
+├── inbox/                    ← drop MP4s here (gitignored)
 └── README.md
 ```
 
-## Instalare skill (o dată pe mașină)
+## Install the skill (once per machine)
 
 ```bash
 chmod +x scripts/*.sh
 ./scripts/install-skill.sh
 ```
 
-Copiază skill-ul în `~/.cursor/skills/cinematic-scroll` și `~/.claude/skills/cinematic-scroll`. Deschide un chat nou și întreabă: *what skills do you have available?*
+This copies the skill into `~/.cursor/skills/cinematic-scroll` and `~/.claude/skills/cinematic-scroll`. Start a new chat and ask: *what skills do you have available?*
 
-Poți și copia manual folderul `skill/cinematic-scroll` în skill-urile Cursor.
+You can also copy `skill/cinematic-scroll` into Cursor’s skills folder by hand.
 
-## Flux pe un proiect nou
+## New project workflow
 
-1. Creezi un Next.js 16 gol (versiuni în skill).
-2. Copiezi `template/engine/` în `src/components/cinematic/`.
-3. Copiezi `template/site.config.ts` și `template/engine/types.ts` — ajustezi brandul.
-4. Pui clipurile în `inbox/` (în proiect sau aici) și rulezi:
+1. Scaffold a Next.js 16 app (pinned versions are in the skill).
+2. Copy `template/engine/` into `src/components/cinematic/`.
+3. Copy `template/site.config.ts` and `template/engine/types.ts`, then fill in the brand.
+4. Put clips in `inbox/` (in this kit or in the app) and run:
 
 ```bash
 ./scripts/extract-frames.sh inbox/hero.mp4 ./public/frames/hero
 ./scripts/extract-frames.sh inbox/kitchen.mp4 ./public/frames/kitchen
 ```
 
-Sau tot inbox-ul: `./scripts/extract-inbox.sh`
+Or extract everything in the inbox: `./scripts/extract-inbox.sh`
 
-5. Copiezi `count` din fiecare `manifest.json` în `sequences[].frameCount`.
-6. În Cursor: *„Folosește skill-ul cinematic-scroll. Generează site-ul din site.config.ts.”*
+5. Copy `count` from each `manifest.json` into `sequences[].frameCount`.
+6. In Cursor: *“Use the cinematic-scroll skill. Generate the site from site.config.ts.”*
 
-Ai nevoie de **ffmpeg** (`brew install ffmpeg`).
+Requires **ffmpeg** (`brew install ffmpeg`).
 
-## Ce trebuie să dai tu la fiecare client
+## What you provide per client
 
-- 1–3 video-uri (~4–8 secunde, mișcare continuă)
-- `site.config.ts`: nume, culori, copy, meniu scurt, program, rezervare
-- (Opțional) `inbox/map.txt` ca să map-uiești `hero.mp4 → hero`
+- 1–3 videos (~4–8 seconds, continuous motion)
+- `site.config.ts`: name, colors, copy, short menu, hours, booking
+- Optional `inbox/map.txt` to map `hero.mp4 → hero`
 
-Agentul nu trebuie să ghicească numele restaurantului.
+Do not make the agent invent the restaurant name.
 
-## Limitări
+## Limits
 
-- Maxim **3** animații canvas pe pagină (greutate pe mobil).
-- Cadrele sunt JPG-uri, nu video în player.
-- Config-ul exemplu (Casa Lumen) e fictiv — înlocuiește-l tot.
+- At most **3** canvas sequences per page (mobile weight).
+- Playback is a JPG sequence, not a `<video>` player.
+- The sample config (Casa Lumen) is fictional — replace every field.
 
-## GitHub
+## Git
 
-Repo-ul e gata de `git remote add` + `git push`. Video-urile și cadrele sunt în `.gitignore` ca să nu umfli istoricul.
-
-```bash
-cd /Users/alexandrubala/Proiecte/cinematic-scroll-kit
-git add .
-git commit -m "Initial cinematic scroll kit"
-gh repo create cinematic-scroll-kit --private --source=. --push
-```
+Source videos and extracted frames are gitignored so the history stays small.
